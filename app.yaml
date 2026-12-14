@@ -1,0 +1,8 @@
+kind: wasmer.io/App.v0
+name: crud-uas-251011700996
+owner: fachri7652
+package: .
+
+volumes:
+  - name: public-storage
+    mount: /app/storage/app/public
