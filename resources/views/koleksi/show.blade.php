@@ -20,7 +20,7 @@
 
             <div class="col-md-4 mb-4">
                 @if ($koleksi->gambar)
-                    <img src="{{ asset('storage/' . $koleksi->gambar) }}"
+                    <img src="{{ url('/media/' . $koleksi->gambar) }}"
                          class="img-fluid rounded"
                          alt="{{ $koleksi->nama_koleksi }}">
                 @else

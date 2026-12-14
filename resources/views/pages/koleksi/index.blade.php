@@ -25,7 +25,7 @@
 
                             @if($koleksi->gambar)
                                 <img
-                                    src="{{ asset('storage/' . $koleksi->gambar) }}"
+                                    src="{{ url('/media/' . $koleksi->gambar) }}"
                                     class="card-img-top"
                                     alt="{{ $koleksi->nama_koleksi }}">
                             @else

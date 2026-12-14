@@ -21,7 +21,7 @@
 
                 @if ($koleksi->gambar)
                     <div class="mb-2">
-                        <img src="{{ asset('storage/' . $koleksi->gambar) }}"
+                        <img src="{{ url('/media/' . $koleksi->gambar) }}"
                              alt="{{ $koleksi->nama_koleksi }}"
                              width="150">
                     </div>

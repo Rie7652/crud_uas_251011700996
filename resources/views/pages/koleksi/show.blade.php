@@ -18,7 +18,7 @@
 
                 @if($koleksi->gambar)
                     <img
-                        src="{{ asset('storage/' . $koleksi->gambar) }}"
+                        src="{{ url('/media/' . $koleksi->gambar) }}"
                         alt="{{ $koleksi->nama_koleksi }}"
                         class="img-fluid rounded"
                         style="width:100%; max-height:500px; object-fit:cover;">

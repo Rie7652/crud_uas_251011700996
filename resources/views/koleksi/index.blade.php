@@ -44,7 +44,7 @@
 
                             <td>
                                 @if ($koleksi->gambar)
-                                    <img src="{{ asset('storage/' . $koleksi->gambar) }}"
+                                    <img src="{{ url('/media/' . $koleksi->gambar) }}"
                                          width="70"
                                          alt="{{ $koleksi->nama_koleksi }}">
                                 @else

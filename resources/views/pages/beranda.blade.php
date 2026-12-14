@@ -59,7 +59,7 @@
                             <a href="{{ route('pengunjung.koleksi.show', $koleksi->id) }}">
                                 @if($koleksi->gambar)
                                     <img
-                                        src="{{ asset('storage/' . $koleksi->gambar) }}"
+                                        src="{{ url('/media/' . $koleksi->gambar) }}"
                                         alt="{{ $koleksi->nama_koleksi }}">
                                 @else
                                     <div class="bg-secondary d-flex align-items-center justify-content-center"

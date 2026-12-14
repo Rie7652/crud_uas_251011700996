@@ -40,7 +40,7 @@ class KoleksiController extends Controller
         $data['kategori'] = $kategori->nama_kategori;
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('koleksi', 'public');
+            $data['gambar'] = $request->file('gambar')->store('uploads/koleksi', 'public');
         }
 
         Koleksi::create($data);
@@ -79,7 +79,7 @@ class KoleksiController extends Controller
         $data['kategori'] = $kategori->nama_kategori;
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('koleksi', 'public');
+            $data['gambar'] = $request->file('gambar')->store('uploads/koleksi', 'public');
         }
 
         $koleksi->update($data);
