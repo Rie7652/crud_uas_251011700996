@@ -11,12 +11,11 @@ use App\Http\Controllers\LaporanController;
 
 // Menampilkan gambar lama dan gambar hasil upload
 Route::get('/media/{path}', function ($path) {
-    // Cek gambar di penyimpanan Laravel
+
     if (Storage::disk('public')->exists($path)) {
         return Storage::disk('public')->response($path);
     }
 
-    // Jika tidak ditemukan, cek folder gambar lama
     $file = public_path('storage/' . $path);
     $folder = realpath(public_path('storage'));
     $realFile = realpath($file);
@@ -29,6 +28,7 @@ Route::get('/media/{path}', function ($path) {
     );
 
     return response()->file($realFile);
+
 })->where('path', '.*')->name('media');
 
 // Halaman pengunjung
@@ -42,6 +42,33 @@ Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login
 
 // Halaman admin wajib login
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+
+    // Menyalin gambar lama ke penyimpanan permanen
+    Route::get('/salin-gambar-lama', function () {
+
+        $daftarGambar = [
+            'ivU0wqXSevdmkFbucPWhS7zRD8tZ09ecFvyFuHxp.jpg',
+            'uwXhdKUB3eHaiQaQX3ySlfdiscpUIjpaRfYvScS2.jpg',
+            'Xqu8uTnwKr1pULri9NfoKIY5vKpQ3aFo5ZQjzsmZ.jpg',
+        ];
+
+        $berhasil = 0;
+
+        foreach ($daftarGambar as $nama) {
+            $sumber = public_path('storage/koleksi/' . $nama);
+
+            if (file_exists($sumber)) {
+                Storage::disk('public')->put(
+                    'koleksi/' . $nama,
+                    file_get_contents($sumber)
+                );
+
+                $berhasil++;
+            }
+        }
+
+        return 'Berhasil menyalin ' . $berhasil . ' dari 3 gambar lama.';
+    })->name('salin.gambar.lama');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
